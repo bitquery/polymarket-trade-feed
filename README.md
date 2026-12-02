@@ -4,13 +4,18 @@ A small Python service that prints every Polymarket fill, resolution and payout
 from Polygon as it happens, using one Bitquery WebSocket subscription.
 
 ```
-07:16:47  FILL  0x4524…dc71  SELL Up         @ 0.980       227.3 sh  $   222.67  fee $0.22  3 makers  lag  0.9s  BTC_USD_TWAP_60 up or down, 5m from 2026-12-02 07:15:00
-07:16:47  FILL  0x6f20…c97b  BUY  No         @ 0.490       200.0 sh  $    97.97  fee $0.50  1 maker   lag  0.9s  Will 4 Jensen Huang affairs be reported by December 31?
-07:16:58  RESOLVED  Bitcoin above 61,600 on December 2, 2AM ET?  ->  No
-07:16:49  PAYOUT    $     83.94  to 0x1212…2600  SOL_USD_TWAP_60 up or down, 5m from 2026-12-02 07:10:00Z
+09:24:14  FILL  0x8b33…6778  BUY  No         @ 0.987        77.9 sh  $    76.90  fee $0.05  2 makers  lag  0.9s  Exact Score: Jeonbuk FC 3 - 3 Gamba Osaka?
+09:24:14  FILL  0x7d67…11ca  BUY  Up         @ 0.300         7.5 sh  $     2.25  fee $0.08  2 makers  lag  0.9s  BTC_USD_TWAP_60 up or down, 15m from 2026-12-02 09:15:0
+09:24:14  RESOLVED  Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner  ->  FUT Esports
+09:24:14  RESOLVED  Map 3 Total Rounds: Over/Under 21.5  ->  no single winner (split payout)
+09:24:20  PAYOUT    $     27.12  to 0xada1…ce1f  Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner
 ```
 
 Walkthrough: [Polymarket API: build a live trade feed](https://bitquery.io/blog/polymarket-api-trade-feed)
+
+Over one hour on 2 December 2026, from a small AWS server in Singapore, a fill
+reached this feed a median of 0.86 s after its Polygon block, and 99% within 2.4 s
+(51,003 fills, no reconnects).
 
 ## Run it
 
@@ -28,7 +33,7 @@ Get a token at [account.bitquery.io](https://account.bitquery.io/auth/signup).
 |---|---|
 | `python feed.py` | Prints fills, resolutions and payouts (3 streams) |
 | `python feed.py --no-payouts` | Fills and resolutions only (2 streams, fits the free trial) |
-| `python feed.py --log data/fills.csv --minutes 30` | Logs each fill's lag for 30 minutes |
+| `python feed.py --log data/fills.csv --minutes 60` | Logs each fill's lag for 60 minutes |
 | `python latency.py data/fills.csv` | Median, p90 and p99 lag from the log |
 | `python poll_compare.py --minutes 5` | The same lag for a client that polls the HTTP API every second |
 

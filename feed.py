@@ -13,7 +13,10 @@ Usage:
   python feed.py --minutes 30          # stop after 30 minutes
 
 The token comes from BITQUERY_TOKEN or a .env file next to this script.
+Runs on Python 3.9 or newer.
 """
+
+from __future__ import annotations
 
 import argparse
 import asyncio
