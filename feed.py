@@ -70,10 +70,6 @@ def is_taker(row) -> bool:
     return o["Buyer"].lower() in contracts or o["Seller"].lower() in contracts
 
 
-def short(addr: str) -> str:
-    return f"{addr[:6]}…{addr[-4:]}"
-
-
 class Feed:
     def __init__(self, token: str, log_path: str | None, payouts: bool = True):
         self.token = token
@@ -125,7 +121,7 @@ class Feed:
         fee = float((o.get("Fee") or {}).get("AmountInUSD") or 0)
         lag = received - block_epoch(t)
         flag = "  [market resolved]" if p["ConditionId"] in self.resolved else ""
-        print(f"{t['Block']['Time'][11:19]}  FILL  {short(trader)}  {side} {p['Outcome']['Label'][:10]:<10} "
+        print(f"{t['Block']['Time'][11:19]}  FILL  {trader}  {side} {p['Outcome']['Label'][:10]:<10} "
               f"@ {price:.3f}  {shares:>10,.1f} sh  ${usd:>9,.2f}  "
               f"fee ${fee:,.2f}  {n_makers} maker{'s' if n_makers != 1 else ' '}  "
               f"lag {lag:4.1f}s  {p['Question']['Title'][:55]}{flag}")
@@ -154,7 +150,7 @@ class Feed:
         usd = float(st["Amounts"]["CollateralAmountInUSD"] or 0)
         if usd == 0:  # redeeming losing tokens pays nothing
             return
-        print(f"{s['Block']['Time'][11:19]}  PAYOUT    ${usd:>10,.2f}  to {short(st['Holder'])}  "
+        print(f"{s['Block']['Time'][11:19]}  PAYOUT    ${usd:>10,.2f}  to {st['Holder']}  "
               f"{p['Question']['Title'][:60]}")
 
     # ---- gap fill after a reconnect -------------------------------------

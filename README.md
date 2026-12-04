@@ -4,11 +4,11 @@ A small Python service that prints every Polymarket fill, resolution and payout
 from Polygon as it happens, using one Bitquery WebSocket subscription.
 
 ```
-09:24:14  FILL  0x8b33…6778  BUY  No         @ 0.987        77.9 sh  $    76.90  fee $0.05  2 makers  lag  0.9s  Exact Score: Jeonbuk FC 3 - 3 Gamba Osaka?
-09:24:14  FILL  0x7d67…11ca  BUY  Up         @ 0.300         7.5 sh  $     2.25  fee $0.08  2 makers  lag  0.9s  BTC_USD_TWAP_60 up or down, 15m from 2026-12-02 09:15:0
+09:24:14  FILL  0x8b3325a8551923edee96b9294357bfbd42d96778  BUY  No         @ 0.987        77.9 sh  $    76.90  fee $0.05  2 makers  lag  0.9s  Exact Score: Jeonbuk FC 3 - 3 Gamba Osaka?
+09:24:14  FILL  0x7d670bc606c9952c665b860f127e708ed71411ca  BUY  Up         @ 0.300         7.5 sh  $     2.25  fee $0.08  2 makers  lag  0.9s  BTC_USD_TWAP_60 up or down, 15m from 2026-12-02 09:15:0
 09:24:14  RESOLVED  Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner  ->  FUT Esports
 09:24:14  RESOLVED  Map 3 Total Rounds: Over/Under 21.5  ->  no single winner (split payout)
-09:24:20  PAYOUT    $     27.12  to 0xada1…ce1f  Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner
+09:24:20  PAYOUT    $     27.12  to 0xada100db00ca00073811820692005400218fce1f  Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner
 ```
 
 Walkthrough: [Polymarket API: build a live trade feed](https://bitquery.io/blog/polymarket-api-trade-feed)
